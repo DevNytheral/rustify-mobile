@@ -3002,92 +3002,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rufy"
-version = "0.1.5"
-dependencies = [
- "base64 0.22.1",
- "block2 0.6.2",
- "flate2",
- "futures-util",
- "image",
- "objc2 0.6.5",
- "objc2-foundation 0.3.2",
- "objc2-media-player",
- "protobuf",
- "protobuf-codegen",
- "reqwest",
- "ring",
- "rufy-core",
- "rufy-player",
- "rust-glass",
- "serde",
- "serde_json",
- "tokio",
- "tokio-tungstenite",
- "uuid",
- "windows",
- "windows-registry",
- "winresource",
- "zbus",
-]
-
-[[package]]
-name = "rufy-audio"
-version = "0.1.5"
-dependencies = [
- "claxon",
- "cpal",
- "lewton",
- "symphonia",
-]
-
-[[package]]
-name = "rufy-cli"
-version = "0.1.5"
-dependencies = [
- "rufy-audio",
- "rufy-core",
- "rufy-player",
- "rufy-proto",
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "rufy-core"
-version = "0.1.5"
-dependencies = [
- "base64 0.22.1",
- "flate2",
- "reqwest",
- "ring",
- "rufy-audio",
- "rufy-proto",
- "serde",
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "rufy-player"
-version = "0.1.5"
-dependencies = [
- "rufy-audio",
- "rufy-core",
- "serde",
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "rufy-proto"
-version = "0.1.5"
-dependencies = [
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "rust-glass"
 version = "0.4.0"
 dependencies = [
@@ -3123,6 +3037,92 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92"
 dependencies = [
  "semver",
+]
+
+[[package]]
+name = "rustify"
+version = "0.1.5"
+dependencies = [
+ "base64 0.22.1",
+ "block2 0.6.2",
+ "flate2",
+ "futures-util",
+ "image",
+ "objc2 0.6.5",
+ "objc2-foundation 0.3.2",
+ "objc2-media-player",
+ "protobuf",
+ "protobuf-codegen",
+ "reqwest",
+ "ring",
+ "rust-glass",
+ "rustify-core",
+ "rustify-player",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-tungstenite",
+ "uuid",
+ "windows",
+ "windows-registry",
+ "winresource",
+ "zbus",
+]
+
+[[package]]
+name = "rustify-audio"
+version = "0.1.5"
+dependencies = [
+ "claxon",
+ "cpal",
+ "lewton",
+ "symphonia",
+]
+
+[[package]]
+name = "rustify-cli"
+version = "0.1.5"
+dependencies = [
+ "rustify-audio",
+ "rustify-core",
+ "rustify-player",
+ "rustify-proto",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "rustify-core"
+version = "0.1.5"
+dependencies = [
+ "base64 0.22.1",
+ "flate2",
+ "reqwest",
+ "ring",
+ "rustify-audio",
+ "rustify-proto",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "rustify-player"
+version = "0.1.5"
+dependencies = [
+ "rustify-audio",
+ "rustify-core",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "rustify-proto"
+version = "0.1.5"
+dependencies = [
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

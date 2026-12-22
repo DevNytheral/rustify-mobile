@@ -1,4 +1,4 @@
-# Rufy 0.1.5
+# Rustify 0.1.5
 
 ## What’s new
 
@@ -8,13 +8,13 @@
 
 ## Updating
 
-Choose **Update Now** when prompted or open **Settings → Check for updates**. Rufy automatically fetches the right binary for your OS & architecture from GitHub Releases and verifies it against `SHA256SUMS.txt` before installing.
+Choose **Update Now** when prompted or open **Settings → Check for updates**. Rustify automatically fetches the right binary for your OS & architecture from GitHub Releases and verifies it against `SHA256SUMS.txt` before installing.
 
 ## Downloads
 
 | Platform | Architectures | Files |
 | --- | --- | --- |
-| Windows | `x86_64` (x64) & `arm64` | `Rufy-0.1.5-windows-x86_64-Setup.exe`, `Rufy-0.1.5-windows-arm64-Setup.exe`, portable `.exe` builds |
+| Windows | `x86_64` (x64) & `arm64` | `Rustify-0.1.5-windows-x86_64-Setup.exe`, `Rustify-0.1.5-windows-arm64-Setup.exe`, portable `.exe` builds |
 | Linux (glibc 2.39+) | `x86_64` (`amd64`) & `aarch64` (`arm64`) | `.deb` (Ubuntu/Debian/Mint/Pop!_OS), `.rpm` (Fedora/RHEL/openSUSE), `.pkg.tar.zst` (Arch/Manjaro), `.AppImage` (universal), `.tar.gz` (with `install.sh`), and standalone binaries |
 | Verification | All platforms | `SHA256SUMS.txt` |
 

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/rufy_logo.png" width="108" alt="Rufy logo">
+  <img src="assets/rustify_logo.png" width="108" alt="Rustify logo">
 </p>
 
-<h1 align="center">Rufy</h1>
+<h1 align="center">Rustify</h1>
 
 <p align="center">
   <strong>An ultra-fast, independent native Spotify desktop client written in Rust — custom playback engine, offline downloads, 20 languages, 12-band Pro EQ, and 60 FPS Liquid Glass GPU UI.</strong>
@@ -21,7 +21,7 @@
 <p align="center">
   <a href="#download"><strong>Download</strong></a>
   &nbsp;·&nbsp;
-  <a href="#why-rufy">Why Rufy?</a>
+  <a href="#why-rustify">Why Rustify?</a>
   &nbsp;·&nbsp;
   <a href="#sha-256-verification">SHA-256 Verification</a>
   &nbsp;·&nbsp;
@@ -29,14 +29,14 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.png" alt="Rufy Liquid Glass home screen" width="100%">
+  <img src="docs/screenshots/home.png" alt="Rustify Liquid Glass home screen" width="100%">
 </p>
 
-> Rufy is an independent open-source client and is not affiliated with Spotify AB. Playback, authentication, catalog browsing, offline downloads, and DSP audio processing are implemented natively in Rust — no Electron, no Chromium, and no official Spotify client required.
+> Rustify is an independent open-source client and is not affiliated with Spotify AB. Playback, authentication, catalog browsing, offline downloads, and DSP audio processing are implemented natively in Rust — no Electron, no Chromium, and no official Spotify client required.
 
-## Why Rufy?
+## Why Rustify?
 
-| Feature | Rufy (Native Rust) | Official Electron Client |
+| Feature | Rustify (Native Rust) | Official Electron Client |
 | --- | --- | --- |
 | **Engine & UI** | Native Rust + `wgpu` Liquid Glass GPU UI | Chromium / Electron web wrapper |
 | **Customization** | Full themes, HSV accent picker, glass blur/opacity, corner radius, font scale, window controls | Fixed dark theme |
@@ -72,10 +72,10 @@
       <img src="docs/downloads/windows.svg" width="60" alt=""><br>
       <strong>Windows</strong><br>
       <sub>x64 · Setup</sub><br><br>
-      <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rufy-0.1.5-windows-x86_64-Setup.exe"><img src="docs/downloads/download.svg" width="154" alt="Download Rufy for Windows"></a>
+      <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-windows-x86_64-Setup.exe"><img src="docs/downloads/download.svg" width="154" alt="Download Rustify for Windows"></a>
       <br><br>
-      <b>Setup Installer</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rufy-0.1.5-windows-x86_64-Setup.exe">x64</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rufy-0.1.5-windows-arm64-Setup.exe">ARM64</a><br>
-      <b>Portable EXE</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rufy-0.1.5-windows-x86_64.exe">x64</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rufy-0.1.5-windows-arm64.exe">ARM64</a><br><br>
+      <b>Setup Installer</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-windows-x86_64-Setup.exe">x64</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-windows-arm64-Setup.exe">ARM64</a><br>
+      <b>Portable EXE</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-windows-x86_64.exe">x64</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-windows-arm64.exe">ARM64</a><br><br>
       <a href="#windows-installation">How to install</a>
     </td>
     <td align="center" valign="top" width="56%">
@@ -83,78 +83,78 @@
       <img src="docs/downloads/linux.svg" width="60" alt=""><br>
       <strong>Linux</strong><br>
       <sub>x86_64 &amp; ARM64 (aarch64) · glibc 2.39+</sub><br><br>
-      <b>Ubuntu / Debian / Mint / Pop!_OS</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy_0.1.5_amd64.deb">x64 DEB</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy_0.1.5_arm64.deb">ARM64 DEB</a><br>
-      <b>Fedora / RHEL / openSUSE</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy-0.1.5-1.x86_64.rpm">x64 RPM</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy-0.1.5-1.aarch64.rpm">ARM64 RPM</a><br>
-      <b>Arch / Manjaro / EndeavourOS</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy-0.1.5-1-x86_64.pkg.tar.zst">x64 PKG</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy-0.1.5-1-aarch64.pkg.tar.zst">ARM64 PKG</a><br>
-      <b>Universal (All Distros)</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rufy-0.1.5-x86_64.AppImage">x64 AppImage</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rufy-0.1.5-aarch64.AppImage">ARM64 AppImage</a><br>
-      <b>Portable + install.sh</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy-0.1.5-linux-x86_64.tar.gz">x64 tar.gz</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy-0.1.5-linux-aarch64.tar.gz">ARM64 tar.gz</a><br>
-      <b>Standalone Binary</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rufy-0.1.5-linux-x86_64">x64</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rufy-0.1.5-linux-aarch64">ARM64</a>
+      <b>Ubuntu / Debian / Mint / Pop!_OS</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify_0.1.5_amd64.deb">x64 DEB</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify_0.1.5_arm64.deb">ARM64 DEB</a><br>
+      <b>Fedora / RHEL / openSUSE</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1.x86_64.rpm">x64 RPM</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1.aarch64.rpm">ARM64 RPM</a><br>
+      <b>Arch / Manjaro / EndeavourOS</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1-x86_64.pkg.tar.zst">x64 PKG</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1-aarch64.pkg.tar.zst">ARM64 PKG</a><br>
+      <b>Universal (All Distros)</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-x86_64.AppImage">x64 AppImage</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-aarch64.AppImage">ARM64 AppImage</a><br>
+      <b>Portable + install.sh</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-linux-x86_64.tar.gz">x64 tar.gz</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-linux-aarch64.tar.gz">ARM64 tar.gz</a><br>
+      <b>Standalone Binary</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-linux-x86_64">x64</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-linux-aarch64">ARM64</a>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <a href="https://github.com/velkchor/rufy/releases/tag/v0.1.5">Rufy 0.1.5</a>
+  <a href="https://github.com/velkchor/rufy/releases/tag/v0.1.5">Rustify 0.1.5</a>
   &nbsp;·&nbsp; <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/SHA256SUMS.txt">SHA-256 checksums</a>
 </p>
 
 <details>
 <summary><strong>Linux terminal commands</strong> · Download and install by distribution (x86_64 &amp; ARM64)</summary>
 
-Choose your distribution and architecture. All packages add Rufy to your application menu; AppImage runs directly from any folder.
+Choose your distribution and architecture. All packages add Rustify to your application menu; AppImage runs directly from any folder.
 
 **Ubuntu 24.04+ / Debian 13+ / Linux Mint / Pop!_OS**
 
 ```sh
 # x86_64 (64-bit PC)
-curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy_0.1.5_amd64.deb &&
-sudo apt install ./rufy_0.1.5_amd64.deb
+curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify_0.1.5_amd64.deb &&
+sudo apt install ./rustify_0.1.5_amd64.deb
 
 # ARM64 (Raspberry Pi 4/5, ARM laptops)
-curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy_0.1.5_arm64.deb &&
-sudo apt install ./rufy_0.1.5_arm64.deb
+curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify_0.1.5_arm64.deb &&
+sudo apt install ./rustify_0.1.5_arm64.deb
 ```
 
 **Fedora / RHEL / Rocky / openSUSE**
 
 ```sh
 # x86_64
-curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy-0.1.5-1.x86_64.rpm &&
-sudo dnf install ./rufy-0.1.5-1.x86_64.rpm
+curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1.x86_64.rpm &&
+sudo dnf install ./rustify-0.1.5-1.x86_64.rpm
 
 # ARM64
-curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy-0.1.5-1.aarch64.rpm &&
-sudo dnf install ./rufy-0.1.5-1.aarch64.rpm
+curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1.aarch64.rpm &&
+sudo dnf install ./rustify-0.1.5-1.aarch64.rpm
 ```
 
 **Arch Linux / Manjaro / EndeavourOS / CachyOS**
 
 ```sh
 # x86_64
-curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy-0.1.5-1-x86_64.pkg.tar.zst &&
-sudo pacman -U ./rufy-0.1.5-1-x86_64.pkg.tar.zst
+curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1-x86_64.pkg.tar.zst &&
+sudo pacman -U ./rustify-0.1.5-1-x86_64.pkg.tar.zst
 
 # ARM64
-curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rufy-0.1.5-1-aarch64.pkg.tar.zst &&
-sudo pacman -U ./rufy-0.1.5-1-aarch64.pkg.tar.zst
+curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1-aarch64.pkg.tar.zst &&
+sudo pacman -U ./rustify-0.1.5-1-aarch64.pkg.tar.zst
 ```
 
 **AppImage (Any distro — no root required)**
 
 ```sh
 # x86_64
-curl -fLo Rufy.AppImage https://github.com/velkchor/rufy/releases/download/v0.1.5/Rufy-0.1.5-x86_64.AppImage &&
-chmod +x Rufy.AppImage && ./Rufy.AppImage
+curl -fLo Rustify.AppImage https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-x86_64.AppImage &&
+chmod +x Rustify.AppImage && ./Rustify.AppImage
 
 # ARM64
-curl -fLo Rufy.AppImage https://github.com/velkchor/rufy/releases/download/v0.1.5/Rufy-0.1.5-aarch64.AppImage &&
-chmod +x Rufy.AppImage && ./Rufy.AppImage
+curl -fLo Rustify.AppImage https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-aarch64.AppImage &&
+chmod +x Rustify.AppImage && ./Rustify.AppImage
 ```
 
 **Portable archive (`install.sh` per-user setup)**
 
 ```sh
-# Extract rufy-0.1.5-linux-x86_64.tar.gz (or aarch64) and run:
+# Extract rustify-0.1.5-linux-x86_64.tar.gz (or aarch64) and run:
 ./install.sh
 ```
 
@@ -165,7 +165,7 @@ See the [Linux guide](LINUX.md) for runtime dependencies and build instructions.
 
 ## SHA-256 Verification
 
-Every release publishes a verified `SHA256SUMS.txt` manifest covering all Windows and Linux packages across every supported architecture. Rufy's built-in updater also verifies SHA-256 automatically before applying any update.
+Every release publishes a verified `SHA256SUMS.txt` manifest covering all Windows and Linux packages across every supported architecture. Rustify's built-in updater also verifies SHA-256 automatically before applying any update.
 
 **Linux:**
 ```sh
@@ -175,7 +175,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt
 
 **Windows (PowerShell):**
 ```powershell
-Get-FileHash .\Rufy-0.1.5-windows-x86_64-Setup.exe -Algorithm SHA256
+Get-FileHash .\Rustify-0.1.5-windows-x86_64-Setup.exe -Algorithm SHA256
 # Compare with the matching entry in SHA256SUMS.txt
 ```
 
@@ -192,11 +192,11 @@ Get-FileHash .\Rufy-0.1.5-windows-x86_64-Setup.exe -Algorithm SHA256
 
 ## Discord Rich Presence
 
-Open the Discord desktop app and enable **Settings → Discord Rich Presence → Share listening activity** in Rufy. The **GitHub** button opens the [Rufy repository](https://github.com/velkchor/rufy).
+Open the Discord desktop app and enable **Settings → Discord Rich Presence → Share listening activity** in Rustify. The **GitHub** button opens the [Rustify repository](https://github.com/velkchor/rufy).
 
 ## Windows installation
 
-Run the portable `.exe` directly or use **Setup** (`x64` or `ARM64`) to install Rufy for your Windows account (`%LOCALAPPDATA%\Programs\Rufy`).
+Run the portable `.exe` directly or use **Setup** (`x64` or `ARM64`) to install Rustify for your Windows account (`%LOCALAPPDATA%\Programs\Rustify`).
 
 ## Platforms
 
@@ -221,9 +221,9 @@ cargo test --offline --workspace
 
 Tokens and settings are stored locally and never committed:
 
-- Windows: `%LOCALAPPDATA%\rufy`
-- Linux: `~/.local/share/rufy` (`$XDG_DATA_HOME/rufy`)
+- Windows: `%LOCALAPPDATA%\rustify`
+- Linux: `~/.local/share/rustify` (`$XDG_DATA_HOME/rustify`)
 
 ## License and third-party resources
 
-The project code is licensed under [MIT](LICENSE). The binary embeds clean-room PlayPlay resources from [SpotiRip-Lossless](https://github.com/mcbabel/SpotiRip-Lossless), licensed under CC BY-NC-SA 4.0; see `crates/rufy-core/src/playplay/data/NOTICE.md` for details.
+The project code is licensed under [MIT](LICENSE). The binary embeds clean-room PlayPlay resources from [SpotiRip-Lossless](https://github.com/mcbabel/SpotiRip-Lossless), licensed under CC BY-NC-SA 4.0; see `crates/rustify-core/src/playplay/data/NOTICE.md` for details.
