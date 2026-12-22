@@ -4,21 +4,18 @@
 
 - Full 20-language UI localization with automatic OS & Spotify account language detection
 - Complete UI customization, Podcasts hub, offline downloads, and widescreen Cinema Now Playing stage
-- Universal multi-architecture installers for Windows (x64 & ARM64), macOS (Apple Silicon & Intel), and Linux (x86_64 & ARM64) with SHA-256 verification
+- Multi-architecture setups for Windows (`x86_64` & `arm64`) and Linux (`x86_64` & `aarch64`) with SHA-256 verification and in-app auto-updates
 
 ## Updating
 
-Choose **Update Now** when prompted or open **Settings → Check for updates**. Every update is verified against `SHA256SUMS.txt` before installation.
+Choose **Update Now** when prompted or open **Settings → Check for updates**. Rufy automatically fetches the right binary for your OS & architecture from GitHub Releases and verifies it against `SHA256SUMS.txt` before installing.
 
 ## Downloads
 
 | Platform | Architectures | Files |
 | --- | --- | --- |
-| Windows | x64 (`x86_64`) & ARM64 (`aarch64`) | `Rufy-0.1.5-windows-<arch>-Setup.exe` (installer) or `Rufy-0.1.5-windows-<arch>.exe` (portable) |
-| macOS 12+ | Universal (Apple Silicon & Intel) | `Rufy-0.1.5-macos-universal.dmg` (installer) or `Rufy-0.1.5-macos-universal.zip` |
-| Linux (glibc 2.39+) | `x86_64` (`amd64`) & `aarch64` (`arm64`) | `.deb`, `.rpm`, Arch `.pkg.tar.zst`, `.AppImage`, `.tar.gz` (with `install.sh`), and standalone binary |
+| Windows | `x86_64` (x64) & `arm64` | `Rufy-0.1.5-windows-x86_64-Setup.exe`, `Rufy-0.1.5-windows-arm64-Setup.exe`, portable `.exe` builds |
+| Linux (glibc 2.39+) | `x86_64` (`amd64`) & `aarch64` (`arm64`) | `.deb` (Ubuntu/Debian/Mint/Pop!_OS), `.rpm` (Fedora/RHEL/openSUSE), `.pkg.tar.zst` (Arch/Manjaro), `.AppImage` (universal), `.tar.gz` (with `install.sh`), and standalone binaries |
 | Verification | All platforms | `SHA256SUMS.txt` |
-
-The macOS app is ad-hoc signed. See the [macOS guide](https://github.com/velkchor/rufy/blob/v0.1.5/MACOS.md#running-on-a-mac) for first-launch instructions.
 
 [License and third-party resources](https://github.com/velkchor/rufy/tree/v0.1.5#license-and-third-party-resources)

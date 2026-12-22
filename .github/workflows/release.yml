@@ -5,12 +5,6 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
-    inputs:
-      include_macos:
-        description: "Also build macOS Universal (Apple Silicon + Intel) DMG/ZIP"
-        required: false
-        default: false
-        type: boolean
 
 permissions:
   contents: write
@@ -106,47 +100,8 @@ jobs:
             dist/linux/Rufy-*-linux-${{ matrix.arch }}
             dist/linux/SHA256SUMS-linux-${{ matrix.arch }}.txt
 
-  macos:
-    needs: version
-    if: ${{ inputs.include_macos == true }}
-    runs-on: macos-15-intel
-    env:
-      MACOSX_DEPLOYMENT_TARGET: "12.0"
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: x86_64-apple-darwin, aarch64-apple-darwin
-      - uses: Swatinem/rust-cache@v2
-        with:
-          key: macos-universal
-      - name: Build universal binaries (Apple Silicon + Intel)
-        run: |
-          cargo build --release --target x86_64-apple-darwin --workspace
-          cargo build --release --target aarch64-apple-darwin --workspace
-          mkdir -p dist/mac
-          lipo -create -output dist/mac/Rufy \
-            target/x86_64-apple-darwin/release/Rufy \
-            target/aarch64-apple-darwin/release/Rufy
-          lipo -create -output dist/mac/rufy-cli \
-            target/x86_64-apple-darwin/release/rufy-cli \
-            target/aarch64-apple-darwin/release/rufy-cli
-          lipo -info dist/mac/Rufy
-      - name: Package & verify SHA-256 (universal)
-        run: |
-          chmod +x scripts/package-macos.sh
-          ARCH=universal ./scripts/package-macos.sh dist/mac/Rufy dist/mac/rufy-cli
-      - uses: actions/upload-artifact@v4
-        with:
-          name: macos-universal
-          path: |
-            dist/macos/Rufy-*.dmg
-            dist/macos/Rufy-*.zip
-            dist/macos/SHA256SUMS-macos-universal.txt
-
   release:
-    needs: [version, windows, linux, macos]
-    if: ${{ always() && needs.version.result == 'success' && needs.windows.result == 'success' && needs.linux.result == 'success' && (needs.macos.result == 'success' || needs.macos.result == 'skipped') }}
+    needs: [version, windows, linux]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -173,10 +128,11 @@ jobs:
             (cd release-final && sha256sum -c "$GITHUB_WORKSPACE/$sumfile")
           done
 
-          # Generate unified sorted SHA256SUMS.txt and verify it end-to-end
+          # Generate unified sorted SHA256SUMS.txt outside release-final so it never hashes itself
           (
             cd release-final
-            LC_ALL=C ls -1 | xargs sha256sum > SHA256SUMS.txt
+            LC_ALL=C ls -1 | xargs sha256sum > ../SHA256SUMS.txt
+            mv ../SHA256SUMS.txt SHA256SUMS.txt
             sha256sum -c SHA256SUMS.txt
           )
           echo "=== Final release assets ==="
@@ -204,7 +160,6 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
       - name: Point README downloads at the latest published release
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
