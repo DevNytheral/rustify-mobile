@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rufy-proto",
+    "crates/rufy-core",
+    "crates/rufy-audio",
+    "crates/rufy-player",
+    "crates/rufy-cli",
+    "crates/rufy",
+]
+
+[workspace.package]
+version = "0.1.5"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", features = ["json"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync"] }
