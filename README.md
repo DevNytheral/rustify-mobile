@@ -2,20 +2,20 @@
   <img src="assets/rustify_logo.png" width="108" alt="Rustify logo">
 </p>
 
-<h1 align="center">Rustify</h1>
+<h1 align="center">Rustify — Native Rust Spotify Desktop Client</h1>
 
 <p align="center">
-  <strong>An ultra-fast, independent native Spotify desktop client written in Rust — custom playback engine, offline downloads, 20 languages, 12-band Pro EQ, and 60 FPS Liquid Glass GPU UI.</strong>
+  <strong>The ultra-fast, lightweight open-source Spotify client written in Rust — custom audio engine, 60 FPS Liquid Glass GPU UI, 12-band Pro Equalizer, offline downloads, 20 languages, synced lyrics &amp; Discord RPC.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/velkchor/rufy/stargazers"><img src="https://img.shields.io/github/stars/velkchor/rufy?style=flat-square&color=2EE89B&label=stars" alt="GitHub stars"></a>
-  <a href="https://github.com/velkchor/rufy/releases/latest"><img src="https://img.shields.io/github/v/release/velkchor/rufy?style=flat-square&label=release&color=38BDF8" alt="Latest release"></a>
-  <a href="https://github.com/velkchor/rufy/releases"><img src="https://img.shields.io/github/downloads/velkchor/rufy/total?style=flat-square&label=downloads&color=8B5CF6" alt="Total downloads"></a>
+  <a href="https://github.com/velkchor/rustify/stargazers"><img src="https://img.shields.io/github/stars/velkchor/rustify?style=flat-square&color=2EE89B&label=stars" alt="GitHub stars"></a>
+  <a href="https://github.com/velkchor/rustify/releases/latest"><img src="https://img.shields.io/github/v/release/velkchor/rustify?style=flat-square&label=release&color=38BDF8" alt="Latest release"></a>
+  <a href="https://github.com/velkchor/rustify/releases"><img src="https://img.shields.io/github/downloads/velkchor/rustify/total?style=flat-square&label=downloads&color=8B5CF6" alt="Total downloads"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-5A67D8?style=flat-square" alt="Platforms: Windows, Linux">
   <img src="https://img.shields.io/badge/arch-x86__64%20%7C%20ARM64-2EA043?style=flat-square" alt="Architectures: x86_64, ARM64">
   <img src="https://img.shields.io/badge/Rust-2021-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust 2021">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/velkchor/rufy?style=flat-square" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/velkchor/rustify?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -32,9 +32,9 @@
   <img src="docs/screenshots/home.png" alt="Rustify Liquid Glass home screen" width="100%">
 </p>
 
-> Rustify is an independent open-source client and is not affiliated with Spotify AB. Playback, authentication, catalog browsing, offline downloads, and DSP audio processing are implemented natively in Rust — no Electron, no Chromium, and no official Spotify client required.
+> **Rustify** is a lightweight, zero-Electron **Spotify desktop alternative built in Rust** (`wgpu` + `cpal` + native Ogg Vorbis / FLAC playback). It is an independent open-source project and is not affiliated with Spotify AB. No Electron, no Chromium, and no official Spotify client installation required.
 
-## Why Rustify?
+## Why Choose Rustify? (Rust Spotify Client vs Official App)
 
 | Feature | Rustify (Native Rust) | Official Electron Client |
 | --- | --- | --- |
@@ -72,10 +72,10 @@
       <img src="docs/downloads/windows.svg" width="60" alt=""><br>
       <strong>Windows</strong><br>
       <sub>x64 · Setup</sub><br><br>
-      <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-windows-x86_64-Setup.exe"><img src="docs/downloads/download.svg" width="154" alt="Download Rustify for Windows"></a>
+      <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/Rustify-0.1.5-windows-x86_64-Setup.exe"><img src="docs/downloads/download.svg" width="154" alt="Download Rustify for Windows"></a>
       <br><br>
-      <b>Setup Installer</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-windows-x86_64-Setup.exe">x64</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-windows-arm64-Setup.exe">ARM64</a><br>
-      <b>Portable EXE</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-windows-x86_64.exe">x64</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-windows-arm64.exe">ARM64</a><br><br>
+      <b>Setup Installer</b> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/Rustify-0.1.5-windows-x86_64-Setup.exe">x64</a> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/Rustify-0.1.5-windows-arm64-Setup.exe">ARM64</a><br>
+      <b>Portable EXE</b> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/Rustify-0.1.5-windows-x86_64.exe">x64</a> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/Rustify-0.1.5-windows-arm64.exe">ARM64</a><br><br>
       <a href="#windows-installation">How to install</a>
     </td>
     <td align="center" valign="top" width="56%">
@@ -83,19 +83,19 @@
       <img src="docs/downloads/linux.svg" width="60" alt=""><br>
       <strong>Linux</strong><br>
       <sub>x86_64 &amp; ARM64 (aarch64) · glibc 2.39+</sub><br><br>
-      <b>Ubuntu / Debian / Mint / Pop!_OS</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify_0.1.5_amd64.deb">x64 DEB</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify_0.1.5_arm64.deb">ARM64 DEB</a><br>
-      <b>Fedora / RHEL / openSUSE</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1.x86_64.rpm">x64 RPM</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1.aarch64.rpm">ARM64 RPM</a><br>
-      <b>Arch / Manjaro / EndeavourOS</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1-x86_64.pkg.tar.zst">x64 PKG</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1-aarch64.pkg.tar.zst">ARM64 PKG</a><br>
-      <b>Universal (All Distros)</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-x86_64.AppImage">x64 AppImage</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-aarch64.AppImage">ARM64 AppImage</a><br>
-      <b>Portable + install.sh</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-linux-x86_64.tar.gz">x64 tar.gz</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-linux-aarch64.tar.gz">ARM64 tar.gz</a><br>
-      <b>Standalone Binary</b> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-linux-x86_64">x64</a> · <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-linux-aarch64">ARM64</a>
+      <b>Ubuntu / Debian / Mint / Pop!_OS</b> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify_0.1.5_amd64.deb">x64 DEB</a> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify_0.1.5_arm64.deb">ARM64 DEB</a><br>
+      <b>Fedora / RHEL / openSUSE</b> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify-0.1.5-1.x86_64.rpm">x64 RPM</a> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify-0.1.5-1.aarch64.rpm">ARM64 RPM</a><br>
+      <b>Arch / Manjaro / EndeavourOS</b> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify-0.1.5-1-x86_64.pkg.tar.zst">x64 PKG</a> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify-0.1.5-1-aarch64.pkg.tar.zst">ARM64 PKG</a><br>
+      <b>Universal (All Distros)</b> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/Rustify-0.1.5-x86_64.AppImage">x64 AppImage</a> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/Rustify-0.1.5-aarch64.AppImage">ARM64 AppImage</a><br>
+      <b>Portable + install.sh</b> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify-0.1.5-linux-x86_64.tar.gz">x64 tar.gz</a> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify-0.1.5-linux-aarch64.tar.gz">ARM64 tar.gz</a><br>
+      <b>Standalone Binary</b> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/Rustify-0.1.5-linux-x86_64">x64</a> · <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/Rustify-0.1.5-linux-aarch64">ARM64</a>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <a href="https://github.com/velkchor/rufy/releases/tag/v0.1.5">Rustify 0.1.5</a>
-  &nbsp;·&nbsp; <a href="https://github.com/velkchor/rufy/releases/download/v0.1.5/SHA256SUMS.txt">SHA-256 checksums</a>
+  <a href="https://github.com/velkchor/rustify/releases/tag/v0.1.5">Rustify 0.1.5</a>
+  &nbsp;·&nbsp; <a href="https://github.com/velkchor/rustify/releases/download/v0.1.5/SHA256SUMS.txt">SHA-256 checksums</a>
 </p>
 
 <details>
@@ -107,11 +107,11 @@ Choose your distribution and architecture. All packages add Rustify to your appl
 
 ```sh
 # x86_64 (64-bit PC)
-curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify_0.1.5_amd64.deb &&
+curl -fLO https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify_0.1.5_amd64.deb &&
 sudo apt install ./rustify_0.1.5_amd64.deb
 
 # ARM64 (Raspberry Pi 4/5, ARM laptops)
-curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify_0.1.5_arm64.deb &&
+curl -fLO https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify_0.1.5_arm64.deb &&
 sudo apt install ./rustify_0.1.5_arm64.deb
 ```
 
@@ -119,11 +119,11 @@ sudo apt install ./rustify_0.1.5_arm64.deb
 
 ```sh
 # x86_64
-curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1.x86_64.rpm &&
+curl -fLO https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify-0.1.5-1.x86_64.rpm &&
 sudo dnf install ./rustify-0.1.5-1.x86_64.rpm
 
 # ARM64
-curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1.aarch64.rpm &&
+curl -fLO https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify-0.1.5-1.aarch64.rpm &&
 sudo dnf install ./rustify-0.1.5-1.aarch64.rpm
 ```
 
@@ -131,11 +131,11 @@ sudo dnf install ./rustify-0.1.5-1.aarch64.rpm
 
 ```sh
 # x86_64
-curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1-x86_64.pkg.tar.zst &&
+curl -fLO https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify-0.1.5-1-x86_64.pkg.tar.zst &&
 sudo pacman -U ./rustify-0.1.5-1-x86_64.pkg.tar.zst
 
 # ARM64
-curl -fLO https://github.com/velkchor/rufy/releases/download/v0.1.5/rustify-0.1.5-1-aarch64.pkg.tar.zst &&
+curl -fLO https://github.com/velkchor/rustify/releases/download/v0.1.5/rustify-0.1.5-1-aarch64.pkg.tar.zst &&
 sudo pacman -U ./rustify-0.1.5-1-aarch64.pkg.tar.zst
 ```
 
@@ -143,11 +143,11 @@ sudo pacman -U ./rustify-0.1.5-1-aarch64.pkg.tar.zst
 
 ```sh
 # x86_64
-curl -fLo Rustify.AppImage https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-x86_64.AppImage &&
+curl -fLo Rustify.AppImage https://github.com/velkchor/rustify/releases/download/v0.1.5/Rustify-0.1.5-x86_64.AppImage &&
 chmod +x Rustify.AppImage && ./Rustify.AppImage
 
 # ARM64
-curl -fLo Rustify.AppImage https://github.com/velkchor/rufy/releases/download/v0.1.5/Rustify-0.1.5-aarch64.AppImage &&
+curl -fLo Rustify.AppImage https://github.com/velkchor/rustify/releases/download/v0.1.5/Rustify-0.1.5-aarch64.AppImage &&
 chmod +x Rustify.AppImage && ./Rustify.AppImage
 ```
 
@@ -169,7 +169,7 @@ Every release publishes a verified `SHA256SUMS.txt` manifest covering all Window
 
 **Linux:**
 ```sh
-curl -fLO https://github.com/velkchor/rufy/releases/latest/download/SHA256SUMS.txt
+curl -fLO https://github.com/velkchor/rustify/releases/latest/download/SHA256SUMS.txt
 sha256sum -c --ignore-missing SHA256SUMS.txt
 ```
 
@@ -188,11 +188,11 @@ Get-FileHash .\Rustify-0.1.5-windows-x86_64-Setup.exe -Algorithm SHA256
 - **Pro Equalizer & DSP**: 6-band Basic / 12-band Pro EQ, presets, auto preamp, limiter, live spectrum analyzer, and 7 effects (Underwater, Underwater Wave, Lo-Fi, Telephone, Echo, Chorus, Reverb);
 - **Cinema Now Playing Stage**: Widescreen split stage for full-size Artwork & Canvas, synced lyrics, playlist membership badges, and dedicated Podcasts hub;
 - **Ecosystem Integrations**: Discord Rich Presence, system media keys (SMTC on Windows, MPRIS2 on Linux), Spotify DJ, and Spotify Connect (beta);
-- **Automatic In-App Updates**: Checks `https://github.com/velkchor/rufy/releases/latest`, downloads the exact build for your OS & CPU architecture, verifies SHA-256 against `SHA256SUMS.txt`, and installs seamlessly.
+- **Automatic In-App Updates**: Checks `https://github.com/velkchor/rustify/releases/latest`, downloads the exact build for your OS & CPU architecture, verifies SHA-256 against `SHA256SUMS.txt`, and installs seamlessly.
 
 ## Discord Rich Presence
 
-Open the Discord desktop app and enable **Settings → Discord Rich Presence → Share listening activity** in Rustify. The **GitHub** button opens the [Rustify repository](https://github.com/velkchor/rufy).
+Open the Discord desktop app and enable **Settings → Discord Rich Presence → Share listening activity** in Rustify. The **GitHub** button opens the [Rustify repository](https://github.com/velkchor/rustify).
 
 ## Windows installation
 

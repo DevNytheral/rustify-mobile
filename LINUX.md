@@ -1,7 +1,7 @@
 # Rustify for Linux
 
-Download a package for `x86_64` or `arm64` (`aarch64`) from [Releases](https://github.com/velkchor/rufy/releases/latest).
-See the [installation commands](https://github.com/velkchor/rufy#download) for Debian/Ubuntu, Fedora, Arch, AppImage, and SHA-256 verification.
+Download a package for `x86_64` or `arm64` (`aarch64`) from [Releases](https://github.com/velkchor/rustify/releases/latest).
+See the [installation commands](https://github.com/velkchor/rustify#download) for Debian/Ubuntu, Fedora, Arch, AppImage, and SHA-256 verification.
 
 ## Building from source
 

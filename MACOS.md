@@ -1,6 +1,6 @@
 # Rustify for macOS
 
-Download the universal DMG or ZIP from [Releases](https://github.com/velkchor/rufy/releases/latest).
+Download the universal DMG or ZIP from [Releases](https://github.com/velkchor/rustify/releases/latest).
 Both support Apple Silicon and Intel Macs running macOS 12 or later.
 
 ## Building with GitHub Actions
@@ -41,7 +41,7 @@ notarization (`xcrun notarytool submit ...`).
 
 ## Auto-updates
 
-The app checks GitHub Releases (`/repos/velkchor/rufy/releases/latest`)
+The app checks GitHub Releases (`/repos/velkchor/rustify/releases/latest`)
 and shows an iOS-style update sheet with **Update Now** / **Not Now** buttons.
 After downloading and verifying SHA-256, it replaces `.app` from the zip via
 `ditto` using a helper script that waits for the old process to exit, swaps

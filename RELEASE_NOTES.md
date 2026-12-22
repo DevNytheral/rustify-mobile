@@ -18,4 +18,4 @@ Choose **Update Now** when prompted or open **Settings → Check for updates**. 
 | Linux (glibc 2.39+) | `x86_64` (`amd64`) & `aarch64` (`arm64`) | `.deb` (Ubuntu/Debian/Mint/Pop!_OS), `.rpm` (Fedora/RHEL/openSUSE), `.pkg.tar.zst` (Arch/Manjaro), `.AppImage` (universal), `.tar.gz` (with `install.sh`), and standalone binaries |
 | Verification | All platforms | `SHA256SUMS.txt` |
 
-[License and third-party resources](https://github.com/velkchor/rufy/tree/v0.1.5#license-and-third-party-resources)
+[License and third-party resources](https://github.com/velkchor/rustify/tree/v0.1.5#license-and-third-party-resources)
