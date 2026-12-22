@@ -1,15 +1,17 @@
 <p align="center">
-  <img src="assets/rufy_logo.png" width="104" alt="Rufy logo">
+  <img src="assets/rufy_logo.png" width="108" alt="Rufy logo">
 </p>
 
 <h1 align="center">Rufy</h1>
 
 <p align="center">
-  <strong>An independent native Spotify client written in Rust — its own playback engine, offline downloads, 20 languages, and Liquid Glass UI.</strong>
+  <strong>An ultra-fast, independent native Spotify desktop client written in Rust — custom playback engine, offline downloads, 20 languages, 12-band Pro EQ, and 60 FPS Liquid Glass GPU UI.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/velkchor/rufy/releases/latest"><img src="https://img.shields.io/github/v/release/velkchor/rufy?style=flat-square&label=release" alt="Latest release"></a>
+  <a href="https://github.com/velkchor/rufy/stargazers"><img src="https://img.shields.io/github/stars/velkchor/rufy?style=flat-square&color=2EE89B&label=stars" alt="GitHub stars"></a>
+  <a href="https://github.com/velkchor/rufy/releases/latest"><img src="https://img.shields.io/github/v/release/velkchor/rufy?style=flat-square&label=release&color=38BDF8" alt="Latest release"></a>
+  <a href="https://github.com/velkchor/rufy/releases"><img src="https://img.shields.io/github/downloads/velkchor/rufy/total?style=flat-square&label=downloads&color=8B5CF6" alt="Total downloads"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-5A67D8?style=flat-square" alt="Platforms: Windows, Linux">
   <img src="https://img.shields.io/badge/arch-x86__64%20%7C%20ARM64-2EA043?style=flat-square" alt="Architectures: x86_64, ARM64">
   <img src="https://img.shields.io/badge/Rust-2021-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust 2021">
@@ -19,16 +21,46 @@
 <p align="center">
   <a href="#download"><strong>Download</strong></a>
   &nbsp;·&nbsp;
+  <a href="#why-rufy">Why Rufy?</a>
+  &nbsp;·&nbsp;
   <a href="#sha-256-verification">SHA-256 Verification</a>
   &nbsp;·&nbsp;
-  <a href="LINUX.md">Linux notes</a>
+  <a href="LINUX.md">Linux Guide</a>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.png" alt="Rufy home screen" width="100%">
+  <img src="docs/screenshots/home.png" alt="Rufy Liquid Glass home screen" width="100%">
 </p>
 
-Rufy is not affiliated with Spotify AB. Playback, login, catalog, offline caching, and audio processing are implemented in this project; the app does not require the official Spotify client to be installed.
+> Rufy is an independent open-source client and is not affiliated with Spotify AB. Playback, authentication, catalog browsing, offline downloads, and DSP audio processing are implemented natively in Rust — no Electron, no Chromium, and no official Spotify client required.
+
+## Why Rufy?
+
+| Feature | Rufy (Native Rust) | Official Electron Client |
+| --- | --- | --- |
+| **Engine & UI** | Native Rust + `wgpu` Liquid Glass GPU UI | Chromium / Electron web wrapper |
+| **Customization** | Full themes, HSV accent picker, glass blur/opacity, corner radius, font scale, window controls | Fixed dark theme |
+| **Audio & EQ** | 6/12-band Basic & Pro EQ, live spectrum, auto preamp, limiter & 7 DSP effects | Basic 6-band EQ (mobile only on many setups) |
+| **Offline Downloads** | One-click permanent track & playlist offline cache with zero-network playback | Requires official app DRM container |
+| **Languages** | 20 languages with automatic OS + Spotify account locale sync | Limited manual switching |
+| **Packaging & Security** | Windows (`x64` & `ARM64`) + Linux (`DEB`, `RPM`, `Arch PKG`, `AppImage`, `tar.gz`) with `SHA256SUMS.txt` | Heavy updater |
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/don-toliver.png" alt="Artist page — Don Toliver">
+      <br>
+      <sub><b>Artist &amp; Cinema Views</b> — top tracks, albums, singles, bios, synced lyrics, and playlist membership badges</sub>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/equalizer.png" alt="Equalizer — 12-band Pro mode with DSP effects">
+      <br>
+      <sub><b>Pro Equalizer &amp; DSP</b> — 6/12 bands, custom presets, auto preamp, live spectrum, Underwater / Lo-Fi / Reverb / Chorus / Echo</sub>
+    </td>
+  </tr>
+</table>
 
 ## Download
 
@@ -133,7 +165,7 @@ See the [Linux guide](LINUX.md) for runtime dependencies and build instructions.
 
 ## SHA-256 Verification
 
-Every release publishes a verified `SHA256SUMS.txt` manifest covering all Windows and Linux packages across every supported architecture. Rufy's built-in updater also checks SHA-256 automatically before applying any update.
+Every release publishes a verified `SHA256SUMS.txt` manifest covering all Windows and Linux packages across every supported architecture. Rufy's built-in updater also verifies SHA-256 automatically before applying any update.
 
 **Linux:**
 ```sh
@@ -149,15 +181,14 @@ Get-FileHash .\Rufy-0.1.5-windows-x86_64-Setup.exe -Algorithm SHA256
 
 ## Features
 
-- OAuth device-flow login with offline session fallback;
-- 20 UI languages with automatic OS & Spotify account language detection (`Accept-Language` forwarded to Spotify);
-- Full UI customization: color themes, custom HSV accent picker, Liquid Glass / Frosted / Solid surfaces, corner roundness, font scale, sidebar position, player bar style, and window control styles;
-- Home with filters, Search, Podcasts hub, Library, Playlists, Albums, Artists, User Profiles, and permanent Offline Downloads;
-- Queue, shuffle, repeat, autoplay, playlist context badges, and widescreen Cinema Now Playing stage (Artwork & Canvas);
-- Incremental playback of Ogg Vorbis, FLAC, and local files with disk cache;
-- Basic/Pro equalizer (6/12 bands), presets, auto preamp, limiter, live spectrum, and DSP effects;
-- Lyrics, Canvas (Windows), Discord Rich Presence, system media keys (SMTC / MPRIS2), and Spotify Connect (beta);
-- **Automatic in-app updates**: checks `https://github.com/velkchor/rufy/releases/latest`, downloads the exact build for your OS & CPU architecture, verifies SHA-256 against `SHA256SUMS.txt`, and updates automatically.
+- **Native Rust Audio Engine**: Incremental playback of Ogg Vorbis, FLAC, and local files with disk cache and ultra-low memory footprint;
+- **Liquid Glass GPU UI**: Powered by `wgpu` with deep theme customization — color presets, custom HSV accent picker, Liquid Glass / Frosted / Solid surfaces, corner roundness, font scale, sidebar side, player bar style, and macOS / Windows 11 window controls;
+- **Offline Downloads**: One-click permanent downloads for individual tracks and entire playlists with automatic offline session fallback;
+- **20 Languages with Auto-Detection**: Detects your OS and Spotify account locale automatically and forwards `Accept-Language` to Spotify;
+- **Pro Equalizer & DSP**: 6-band Basic / 12-band Pro EQ, presets, auto preamp, limiter, live spectrum analyzer, and 7 effects (Underwater, Underwater Wave, Lo-Fi, Telephone, Echo, Chorus, Reverb);
+- **Cinema Now Playing Stage**: Widescreen split stage for full-size Artwork & Canvas, synced lyrics, playlist membership badges, and dedicated Podcasts hub;
+- **Ecosystem Integrations**: Discord Rich Presence, system media keys (SMTC on Windows, MPRIS2 on Linux), Spotify DJ, and Spotify Connect (beta);
+- **Automatic In-App Updates**: Checks `https://github.com/velkchor/rufy/releases/latest`, downloads the exact build for your OS & CPU architecture, verifies SHA-256 against `SHA256SUMS.txt`, and installs seamlessly.
 
 ## Discord Rich Presence
 
