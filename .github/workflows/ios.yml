@@ -1,0 +1,103 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches:
+      - main
+      - mobile-ports
+    paths:
+      - "crates/**"
+      - "ios/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain with iOS target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: "rustify-ios-arm64"
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build rustify-ios static library (arm64)
+        env:
+          IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        run: |
+          cargo build --release -p rustify-ios --target aarch64-apple-ios
+          mkdir -p ios/Libs
+          cp target/aarch64-apple-ios/release/librustify_ios.a ios/Libs/librustify_ios.a
+          lipo -info ios/Libs/librustify_ios.a
+          ls -lh ios/Libs/librustify_ios.a
+
+      - name: Generate Xcode project
+        run: xcodegen generate --spec ios/project.yml --project ios
+
+      - name: Build unsigned iOS app
+        run: |
+          xcodebuild \
+            -project ios/Rustify.xcodeproj \
+            -scheme Rustify \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            SYMROOT="$PWD/ios/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          APP_PATH="$PWD/ios/build/Release-iphoneos/Rustify.app"
+          test -d "$APP_PATH"
+          test -f "$APP_PATH/Rustify"
+          test -f "$APP_PATH/Info.plist"
+          rm -rf dist Rustify-0.1.5-ios-unsigned.ipa
+          mkdir -p dist/Payload
+          cp -R "$APP_PATH" dist/Payload/Rustify.app
+          echo "=== Mach-O verification ==="
+          file dist/Payload/Rustify.app/Rustify
+          otool -L dist/Payload/Rustify.app/Rustify
+          (cd dist && zip -r -y "$OLDPWD/Rustify-0.1.5-ios-unsigned.ipa" Payload)
+          ls -lh Rustify-0.1.5-ios-unsigned.ipa
+          shasum -a 256 Rustify-0.1.5-ios-unsigned.ipa | tee Rustify-0.1.5-ios-unsigned.ipa.sha256
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rustify-0.1.5-ios-unsigned-ipa
+          path: |
+            Rustify-0.1.5-ios-unsigned.ipa
+            Rustify-0.1.5-ios-unsigned.ipa.sha256
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v0.1.5-ios"
+          SHA256=$(cut -d ' ' -f 1 Rustify-0.1.5-ios-unsigned.ipa.sha256)
+          NOTES="Unsigned iOS build (arm64, iOS 16.0+) of velkchor/rustify v0.1.5 with native SwiftUI UI and Rust engine.\n\nInstall on iPhone using AltStore, SideStore, or Sideloadly.\n\nSHA-256: \`${SHA256}\`"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" Rustify-0.1.5-ios-unsigned.ipa Rustify-0.1.5-ios-unsigned.ipa.sha256 --clobber
+          else
+            gh release create "$TAG" Rustify-0.1.5-ios-unsigned.ipa Rustify-0.1.5-ios-unsigned.ipa.sha256 \
+              --title "Rustify v0.1.5 for iOS (unsigned IPA)" \
+              --notes "$(printf '%b' "$NOTES")"
+          fi

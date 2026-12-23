@@ -1,0 +1,60 @@
+name: Rustify
+options:
+  bundleIdPrefix: com.velkchor
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+targets:
+  Rustify:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Rustify/Sources
+      - path: Rustify/Assets.xcassets
+    info:
+      path: Rustify/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.velkchor.rustify
+        PRODUCT_NAME: Rustify
+        MARKETING_VERSION: "0.1.5"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        SWIFT_STRICT_CONCURRENCY: minimal
+        SWIFT_OBJC_BRIDGING_HEADER: "Rustify/Rustify-Bridging-Header.h"
+        HEADER_SEARCH_PATHS:
+          - "$(SRCROOT)/../crates/rustify-ios/include"
+        LIBRARY_SEARCH_PATHS:
+          - "$(SRCROOT)/Libs"
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-lrustify_ios"
+          - "-lc++"
+          - "-lresolv"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_BITCODE: NO
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+    dependencies:
+      - sdk: AVFoundation.framework
+      - sdk: AudioToolbox.framework
+      - sdk: CoreAudio.framework
+      - sdk: CoreFoundation.framework
+      - sdk: MediaPlayer.framework
+      - sdk: Security.framework
+      - sdk: SystemConfiguration.framework
+      - sdk: CFNetwork.framework
+schemes:
+  Rustify:
+    build:
+      targets:
+        Rustify: all
+    archive:
+      config: Release

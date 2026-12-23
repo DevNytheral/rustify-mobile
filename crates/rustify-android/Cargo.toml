@@ -1,0 +1,23 @@
+[package]
+name = "rustify-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "rustify_android"
+crate-type = ["cdylib"]
+
+[dependencies]
+rustify-core = { path = "../rustify-core" }
+rustify-audio = { path = "../rustify-audio" }
+rustify-player = { path = "../rustify-player" }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+jni = "0.21"
+ndk-context = "0.1"
+log = "0.4"
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.14"

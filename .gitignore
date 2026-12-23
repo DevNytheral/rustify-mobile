@@ -3,3 +3,24 @@
 /AGENTS.md
 /NOTES.md
 /UI_PROMPT.md
+
+# Secrets, signing material, and build outputs
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+*.apk
+*.ipa
+
+# Android build artifacts
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/jniLibs/
+
+# iOS build artifacts
+ios/Libs/
+ios/build/
+ios/DerivedData/
+ios/*.xcodeproj/
